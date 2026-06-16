@@ -32,4 +32,19 @@ public class ProductService {
 
         return repo.save(products);
     }
+
+    public Products updateProduct(int id, Products products, MultipartFile imageFile) throws IOException {
+        products.setImageData(imageFile.getBytes());
+        products.setImageName(imageFile.getOriginalFilename());
+        products.setImageType(imageFile.getContentType());
+        return repo.save(products);
+    }
+
+    public void deleteProduct(int id) {
+        repo.deleteById(id);
+    }
+
+    public List<Products> searchProducts(String keyword) {
+        return repo.searchProducts(keyword);
+    }
 }
